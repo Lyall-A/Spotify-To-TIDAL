@@ -1,0 +1,15 @@
+{
+    "secretsPath": "secrets.json",
+    "serverHostname": "127.0.0.1",
+    "serverPort": 8080,
+    "allowUserUploads": false,
+    "spotify": {
+        "clientId": "53947a4e521d43ba9cf191673fadf4f5",
+        "scopes": ["playlist-read-private"]
+    },
+    "tidal": {
+        "clientId": "4hQlfPUXyefTCr3m",
+        "scopes": ["playlists.write"],
+        "countryCode": "US"
+    }
+}
