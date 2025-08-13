@@ -37,7 +37,7 @@ if (!spotifyPlaylistId) return console.log('No Spotify playlist ID specified');
     const tidalTracks = [];
 
     for (const item of spotifyPlaylistItems) {
-        const logPrefix = `${item.track.name} - ${item.track.artists.map(i => i.name).join(', ')}:`;
+        const logPrefix = `${item.track.name} - ${item.track.artists[0].name}:`;
 
         if (item.track.type !== 'track') {
             logFailure('Not a track!');
@@ -51,8 +51,20 @@ if (!spotifyPlaylistId) return console.log('No Spotify playlist ID specified');
         }
 
         const tidalTrack = await getTidalTrack(tidalSearchResult.id);
-        if (tidalTrack.track.attributes.createdAt && !config.allowUserUploads) {
+        if (!config.allowUserUploads && tidalTrack.track.attributes.createdAt) {
             logFailure('Track is a user upload!');
+            continue;
+        }
+        if (config.matchExactTitle && tidalTrack.track.attributes.title.toLowerCase() !== item.track.name.toLowerCase()) {
+            logFailure('Track doesn\'t match title!');
+            continue;
+        }
+        if (config.matchExactAlbum && tidalTrack.album.attributes.title.toLowerCase() !== item.track.album.name.toLowerCase()) {
+            logFailure('Track doesn\'t match album title!');
+            continue;
+        }
+        if (config.matchExactArtist && tidalTrack.artist.attributes.name.toLowerCase() !== item.track.artists[0].name.toLowerCase()) {
+            logFailure('Track doesn\'t match artist name!');
             continue;
         }
         tidalTracks.push(tidalTrack);

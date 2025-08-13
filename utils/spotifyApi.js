@@ -10,6 +10,10 @@ function spotifyApi(path, options = { }) {
         headers,
         body: options.body ? JSON.stringify(body) : undefined
     }).then(async res => {
+        if (res.status === 429) {
+            await setTimeout(1000);
+            return tidalApi(path, options);
+        }
         const json = await res.json().catch(err => { });
         if (res.status < 200 || res.status > 299) throw new Error(`Got status ${res.status}`);
         return json;
